@@ -1,0 +1,643 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#FFF">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.gif">
+
+<link rel="icon" type="image/ico" sizes="32x32" href="/images/favicon.ico">
+  <meta http-equiv="Cache-Control" content="no-transform">
+  <meta http-equiv="Cache-Control" content="no-siteapp">
+
+
+<link rel="alternate" type="application/rss+xml" title="一個充滿了廚力的神奇世界o (*￣▽￣*) ゞ" href="https://marumarumarsh.github.io/rss.xml" />
+<link rel="alternate" type="application/atom+xml" title="一個充滿了廚力的神奇世界o (*￣▽￣*) ゞ" href="https://marumarumarsh.github.io/atom.xml" />
+<link rel="alternate" type="application/json" title="一個充滿了廚力的神奇世界o (*￣▽￣*) ゞ" href="https://marumarumarsh.github.io/feed.json" />
+
+<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Mulish:300,300italic,400,400italic,700,700italic%7CFredericka%20the%20Great:300,300italic,400,400italic,700,700italic%7CNoto%20Serif%20JP:300,300italic,400,400italic,700,700italic%7CNoto%20Serif%20SC:300,300italic,400,400italic,700,700italic%7CInconsolata:300,300italic,400,400italic,700,700italic&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="/css/app.css?v=0.2.5">
+
+  
+
+<link rel="canonical" href="https://marumarumarsh.github.io/2026/11/29/OS_quiz/Memory%20copy/">
+
+
+
+  <title>
+Main and Virtual Memory 訂正2 |
+棉花糖小窩 = 一個充滿了廚力的神奇世界o (*￣▽￣*) ゞ = 棉花糖絕對不能烤！！</title>
+<meta name="generator" content="Hexo 8.1.0"></head>
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div id="loading">
+    <div class="cat">
+      <div class="body"></div>
+      <div class="head">
+        <div class="face"></div>
+      </div>
+      <div class="foot">
+        <div class="tummy-end"></div>
+        <div class="bottom"></div>
+        <div class="legs left"></div>
+        <div class="legs right"></div>
+      </div>
+      <div class="paw">
+        <div class="hands left"></div>
+        <div class="hands right"></div>
+      </div>
+    </div>
+  </div>
+  <div id="container">
+    <header id="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="inner">
+        <div id="brand">
+          <div class="pjax">
+          
+  <h1 itemprop="name headline">Main and Virtual Memory 訂正2
+  </h1>
+  
+<div class="meta">
+  <span class="item" title="創建時間：2026-11-29 05:42:23">
+    <span class="icon">
+      <i class="ic i-calendar"></i>
+    </span>
+    <span class="text">發表於</span>
+    <time itemprop="dateCreated datePublished" datetime="2026-11-29T05:42:23+08:00">2026-11-29</time>
+  </span>
+</div>
+
+
+          </div>
+        </div>
+        <nav id="nav">
+  <div class="inner">
+    <div class="toggle">
+      <div class="lines" aria-label="切換導航欄">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+      </div>
+    </div>
+    <ul class="menu">
+      <li class="item title"><a href="/" rel="start">棉花糖小窩</a></li>
+    </ul>
+    <ul class="right">
+      <li class="item theme">
+        <i class="ic i-sun"></i>
+      </li>
+      <li class="item search">
+        <i class="ic i-search"></i>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+      </div>
+      <div id="imgs" class="pjax">
+        <ul>
+          <li class="item" data-background-image="https://bestdori.com/assets/jp/characters/resourceset/res036007_rip/card_normal.png"></li>
+          <li class="item" data-background-image="https://bestdori.com/assets/jp/characters/resourceset/res040009_rip/card_after_training.png"></li>
+          <li class="item" data-background-image="https://bestdori.com/assets/jp/characters/resourceset/res028041_rip/card_after_training.png"></li>
+          <li class="item" data-background-image="https://bestdori.com/assets/jp/characters/resourceset/res036008_rip/card_normal.png"></li>
+          <li class="item" data-background-image="https://bestdori.com/assets/jp/characters/resourceset/res036005_rip/card_after_training.png"></li>
+          <li class="item" data-background-image="https://bestdori.com/assets/jp/characters/resourceset/res038012_rip/card_after_training.png"></li>
+        </ul>
+      </div>
+    </header>
+    <div id="waves">
+      <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+        <defs>
+          <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+        </defs>
+        <g class="parallax">
+          <use xlink:href="#gentle-wave" x="48" y="0" />
+          <use xlink:href="#gentle-wave" x="48" y="3" />
+          <use xlink:href="#gentle-wave" x="48" y="5" />
+          <use xlink:href="#gentle-wave" x="48" y="7" />
+        </g>
+      </svg>
+    </div>
+    <main>
+      <div class="inner">
+        <div id="main" class="pjax">
+          
+  <div class="article wrap">
+    
+<div class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+<i class="ic i-home"></i>
+<span><a href="/">首頁</a></span>
+</div>
+
+    <article itemscope itemtype="http://schema.org/Article" class="post block" lang="zh-TW">
+  <link itemprop="mainEntityOfPage" href="https://marumarumarsh.github.io/2026/11/29/OS_quiz/Memory%20copy/">
+
+  <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <meta itemprop="image" content="/images/ava1.jpg">
+    <meta itemprop="name" content="Maru">
+    <meta itemprop="description" content="棉花糖絕對不能烤！！, 垮惹">
+  </span>
+
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="一個充滿了廚力的神奇世界o (*￣▽￣*) ゞ">
+  </span>
+
+  <div class="body md" itemprop="articleBody">
+    
+
+    <ol>
+<li class="quiz multi">Which are correct for virtual-memory management?
+<ul class="options">
+<li class="correct">The three major componcnts of the page-fault service time include (1) service the page-fault interrupt, (2) read in the page, and (3) restart the process</li>
+<li class="correct">When the copy-on-write technique is used, only the pages that are modified by either process are copied.</li>
+<li class="correct">The optimal page-replacement algorithm is dificult to implement, because it requires future knowledge of the reference string.</li>
+<li>The cost of using prepaging is always less than the cost of servicing the corresponding page faults.</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ol>
+<li>在作業系統中，處理一次分頁錯誤（page-fault service time）的三大主要階段正是：（1）處理分頁錯誤中斷（service the page-fault interrupt）、（2）從次要儲存裝置讀入所需分頁（read in the page），以及（3）重新啟動受影響的行程（restart the process）。</li>
+<li>寫入時複製（Copy-on-Write, CoW）在行程共享分頁時，僅當某個行程嘗試修改特定分頁時才會配置新頁框並複製該分頁，未修改的分頁則維持共用。</li>
+<li>最佳分頁替換演算法（Optimal / OPT）會挑選「未來最長時間不會被使用」的分頁進行替換，由於實際執行時無法預知未來的記憶體參考串（reference string），因此難以在一般系統中實作。</li>
+<li>若預先載入的分頁在後續並未被使用（或很快就被替換掉），就會浪費磁碟 I/O 時間與記憶體頁框，反而造成額外成本。</li>
+</ol>
+</div></details>
+<ol start="2">
+<li class="quiz">Which are correct for virtual memory?
+<ul class="options">
+<li>FIFO page replacement is a stack algorithm</li>
+<li class="correct">The LRU strategy is the optimal page-replacement algorithm looking backward in time, rather than forward</li>
+<li>The accuracy of the working set depends on the selection of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span></span></span></span> (i.e., the working-set window). If is too small, it will encompass the entire locality.</li>
+<li>If I/O is done to or from user virtual memory, these pages do not need to be locked in memory when demand paging is used</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ul>
+<li>FIFO 分頁替換演算法不是堆疊演算法（not a stack algorithm）。它不滿足包含性質（inclusion property），因此可能出現配置更多頁框反而增加分頁錯誤的 Belady’s anomaly；而 LRU 與 OPT 才是堆疊演算法。</li>
+<li>工作集視窗大小 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span></span></span></span> 的選擇會影響工作集的準確度，但若 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span></span></span></span> 太小，就無法涵蓋完整的局部性（locality），容易遺漏仍在使用的分頁；若 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span></span></span></span> 太大，則可能涵蓋多個局部性而包含過多不再需要的分頁（若 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\Delta \to \infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord">∞</span></span></span></span>，才會涵蓋整個程式執行期間的所有分頁）。</li>
+<li>當對使用者虛擬記憶體進行 I/O（例如 DMA 傳輸）時，相關分頁通常需要鎖定／固定在實體記憶體中（pin /lock in memory）。否則在 I/O 進行期間，若該分頁被換出或重新分配，I/O 可能會寫入錯誤的記憶體位置或發生存取衝突。</li>
+</ul>
+</div></details>
+<ol start="3">
+<li class="quiz multi">Consider the page replacement algorithms FIFO (first in first out), IRU (least recently used), and OPT optimal. Which of the following cases are possible?
+<ul class="options">
+<li class="correct">FIFO outperforms LRU</li>
+<li class="correct">IRU outperforms FIFO</li>
+<li class="correct">FIFO, IRU, and OPT have the same number of page faults</li>
+<li>LRU causes more page faults with a larger number of free frames</li>
+<li>Implementing OPT in real operating systems</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ul>
+<li>FIFO outperforms LRU（可能）： 雖然一般程式具有時間局部性，LRU 通常表現較好，但在特定參考串（例如循環存取模式，像 3 個頁框下存取 1, 2, 3, 4, 1, 2, 3, 4）下，FIFO 的分頁錯誤次數確實可能少於 LRU</li>
+<li>LRU outperforms FIFO（可能）： 這是實務與教科書中最常見的情況。當參考串重複存取近期使用過的分頁時，LRU 會保留熱資料，分頁錯誤次數會比 FIFO 更少。FIFO, LRU, and OPT have the same number of</li>
+<li>page faults（可能）： 當配置的頁框數量大於或等於參考串中不重複的分頁總數時（例如總共只有 3 種分頁 1, 2, 3，而可用頁框數 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\ge 3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719400000000001em;vertical-align:-0.13597em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">3</span></span></span></span>），三種演算法都只會在第一次載入時發生冷啟動分頁錯誤（cold misses），之後全數命中，分頁錯誤次數完全相同。LRU causes more page faults with a larger number of free</li>
+<li>frames（不可能）： 這描述的是 Belady’s anomaly。LRU 屬於堆疊演算法（stack algorithm），滿足包含性質（inclusion property），當可用頁框數量增加時，分頁錯誤次數只會減少或維持不變，絕不會增加。</li>
+</ul>
+</div></details>
+<ol start="4">
+<li class="quiz">Consider a two-level page table scheme . A 32 bit logical address is divided into a 12 bits of outer page number and 12 bits of inner page number and 8 bits of page offset. If we trace a particular process and record the following address sequence with hexadecimal representation:<br>
+Ox07EF9812, 0x07EF9823, 0x07EF98DE, 0x00000012, 0x00000045, 0x00000089, 0x01AABB99, Ox01AABB54, 0x01 AABB77, 0x02989876, 0x00000078, 0x03DFDF89, 0x03DFDF77, 0x00000098 0x048890FF, 0x048890EE, 0x02989874, 0x03DFDFDE, Ox00000099, 0x03DFDF78, Ox03DFDF24, 0x02989822, 0x02989845, 0x01AABB88, 0x01 AABB70, 0x02989899, 0x02989845, 0x00000011, 0x01AABB23, Ox07EF9888, 0x00000099, 0x01AABB34, 0x01AABB87. Which of the following statements is incorrect?
+<ul class="options">
+<li>The number of page faults for the LRU replacement algorithms, with four page frames is 8</li>
+<li>The number of page fauits for the optimal replacement algorithms, with three page frames is 9</li>
+<li class="correct">If we set working-set window to 10 memory references, the working set size at the 10th memory references is 5</li>
+<li>The number of page faults for the FIFO replacement algorithis, with five page frames is 9.</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<p>32-bit 邏輯位址切分為：<strong>12 bits 外層頁碼 + 12 bits 內層頁碼 + 8 bits 分頁位移量</strong>。<br>
+在十六進位中，最後 2 位（8 bits）是分頁位移量（page offset），前面 6 位（24 bits）共同決定唯一的一個邏輯分頁（outer page + inner page）。</p>
+<p>將題目給定的 33 個十六進位位址去掉最後 2 位後，各分頁代號對應如下：</p>
+<ul>
+<li><code>A</code>  =  <code>0x07EF98</code></li>
+<li><code>B</code>  =  <code>0x000000</code></li>
+<li><code>C</code>  =  <code>0x01AABB</code></li>
+<li><code>D</code>  =  <code>0x029898</code></li>
+<li><code>E</code>  =  <code>0x03DFDF</code></li>
+<li><code>F</code>  =  <code>0x048890</code></li>
+</ul>
+</div></details>
+<ol start="5">
+<li>Choose the correct statements from the multiple choices
+<ul class="options">
+<li class="correct">TLBs are more beneficial with multi-level page tables than with single-leve page tables.</li>
+<li class="correct">Given a constant number of bits in a virtual address, the size of a linear page table decreases with larger pages.</li>
+<li class="correct">The longer the time slice, the more a RR scheduler gives similar results to a FIFO scheduler.</li>
+<li>An SJF scheduler may preempt the currently running job.</li>
+<li>None of the above.</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ul>
+<li>在單層分頁表中，TLB miss 只需額外存取 1 次記憶體查詢分頁表；但在 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> 層多層分頁表中，TLB miss 需要連續存取 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> 次記憶體進行 page table walk。因此，一旦 TLB hit 省下的記憶體存取成本在多層分頁表下大得多，效益更顯著</li>
+<li>當虛擬位址總位元數 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span> 固定時，若分頁大小 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span> 變大，分頁位移量（page offset）所佔位元數 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo><mi>log</mi><mo>⁡</mo></mo><mn>2</mn></msub><mi>P</mi></mrow><annotation encoding="application/x-tex">\log_2 P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.93858em;vertical-align:-0.24414em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.20696799999999996em;"><span style="top:-2.4558600000000004em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.24414em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span> 增加，導致虛擬分頁號碼（VPN）的位元數 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>−</mo><msub><mo><mi>log</mi><mo>⁡</mo></mo><mn>2</mn></msub><mi>P</mi></mrow><annotation encoding="application/x-tex">N - \log_2 P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.93858em;vertical-align:-0.24414em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.20696799999999996em;"><span style="top:-2.4558600000000004em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.24414em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span> 減少，線性分頁表（linear page table）的總項目數 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>N</mi><mo>−</mo><msub><mo><mi>log</mi><mo>⁡</mo></mo><mn>2</mn></msub><mi>P</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2^{N - \log_2 P}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.849108em;vertical-align:0em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.849108em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span><span class="mbin mtight">−</span><span class="mop mtight"><span class="mop mtight"><span class="mtight">l</span><span class="mtight">o</span><span class="mtight" style="margin-right:0.01389em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.19444571428571428em;"><span style="top:-2.2341314285714287em;margin-right:0.07142857142857144em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.26586857142857145em;"><span></span></span></span></span></span></span><span class="mspace mtight" style="margin-right:0.19516666666666668em;"></span><span class="mord mathnormal mtight" style="margin-right:0.13889em;">P</span></span></span></span></span></span></span></span></span></span></span></span> 隨之減少，分頁表整體大小也就縮小</li>
+<li>循環排班（Round-Robin, RR）的時間配額（time slice /quantum）越長，行程在時間配額用完前就自行執行完畢或進入等待的機率越高；當 time slice 趨近無窮大（大於所有行程的 CPU burst）時，RR 的排班行為就完全退化為先進先出（FIFO / FCFS）。</li>
+</ul>
+</div></details>
+<ol start="6">
+<li class="quiz">Which of the following is a benefit of allowing a program that is only partially in memory to execute?
+<ul class="options">
+<li>Programs can be written to use more memory than is available in physical memory.</li>
+<li>CPU utilization and throughput is ncreased</li>
+<li>Less 1O is needed to load or swap each user program into memory.</li>
+<li class="correct">All of the above</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ul>
+<li>邏輯位址空間與實體記憶體大小脫鉤，即使程式總大小大於實際實體記憶體，只要當前執行的分頁在記憶體中就能運作。</li>
+<li>每個行程佔用的實體記憶體變少，記憶體中可同時容納更多行程（提高 multiprogramming degree）；當某個行程等待 I/O 時，CPU 更容易切換到其他就緒行程，進而提升 CPU 使用率與系統吞吐量（throughput）。</li>
+<li>啟動程式或換入行程時，只需載入目前需要的分頁，不必一次把整個程式或所有未使用區段讀進記憶體，減少不必要的磁碟 I/O 量與載入延遲。</li>
+</ul>
+</div></details>
+<ol start="7">
+<li class="quiz multi">
+<p>Choose the correct statements from the multiple choices.</p>
+<ul class="options">
+<li class="correct">Dirty bit is used to indicate that the associated page has been modified.</li>
+<li class="correct">The scheme of modify bit can reduce the time required to service a page fault.</li>
+<li class="correct">The operating system sets the valid-invalid bit for each page to allow or disallow access to the page.</li>
+<li class="correct">When the valid-invalid bit is set to valid, the associated page is the system’s physical address space.</li>
+<li>None of the above.</li>
+</ul>
+</li>
+<li class="quiz">
+<p>Which one(s) of the following can cause threshing in a virtual memory system?</p>
+<ul class="options">
+<li>Decreasing the degree of multiprogramming</li>
+<li>Increasing the size of the page file (or swap partition)</li>
+<li>Under clocking the CPU</li>
+<li class="correct">Removing one half of the memory chips for the system</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ul>
+<li>Decreasing the degree of multiprogramming（不會導致 thrashing）： 顛簸（thrashing）是指系統花在分頁錯誤與換頁的時間遠大於實際執行程式的時間，通常是因為多工度太高、每個行程分到的頁框不足。降低多工度反而能釋出頁框給其他行程，是緩解 thrashing 的做法，不是成因。</li>
+<li>Increasing the size of the page file (or swap partition)（不會直接導致 thrashing）： 擴大 swap 空間只增加次要儲存裝置的換出容量，本身不會直接減少實體頁框或引發 thrashing。</li>
+<li>Under clocking the CPU（不會直接導致 thrashing）： 降低 CPU 時脈會讓整體運算變慢，但不會直接造成行程工作集（working set）無法容納於實體記憶體而引發頻繁缺頁。</li>
+<li>Removing one half of the memory chips for the system（會導致 thrashing）： 拔除一半的實體記憶體晶片會使可用頁框（physical frames）大幅減少，各行程能分配到的頁框變少，容易小於其工作集大小，導致分頁錯誤率暴增與頻繁換頁，進而引發 thrashing（題目中的 threshing 為 thrashing 的拼字誤植）。</li>
+</ul>
+</div></details>
+<ol start="9">
+<li class="quiz multi">About virtual memory, which of the following is (are) true?
+<ul class="options">
+<li class="correct">A memory protection violation is raised by the MMU unit.</li>
+<li class="correct">Swap space is the portion of virtual memory that is on the hard disk or SSD, used when RAM is full</li>
+<li class="correct">A program can be invoked by the operating system into different instances of processes.</li>
+<li>The space on the disk or flash memory reserved for the full physical memory space of a process is called swap space.</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ol>
+<li>記憶體管理單元（MMU）在進行位址轉換時，會比對分頁表或區段表項目中的保護權限（如唯讀、可讀寫、可執行）；若行程嘗試進行不允許的操作（例如寫入唯讀分頁），MMU 會觸發記憶體保護違規中斷（segmentation fault /protection fault），交由作業系統處理。</li>
+<li>交換空間（swap space /backing store）是磁碟或 SSD 上用來支援虛擬記憶體的區域，當實體記憶體（RAM）吃緊或需要換出閒置分頁時，作業系統可將分頁移至 swap space 以釋放實體頁框。</li>
+<li>程式（program）是磁碟上的被動實體（如執行檔），行程（process）是執行中的主動實體；同一個程式可被作業系統載入多次，建立多個彼此獨立的行程實例（例如同時開啟多個相同的終端機或瀏覽器視窗）。</li>
+<li>在需求分頁（demand paging）與虛擬記憶體系統中，swap space 並不一定要為每個行程預留「完整實體記憶體空間」大小的容量（swap space 甚至可能小於所有行程的總邏輯／實體需求，僅存放被換出的分頁或依動態需求配置）</li>
+</ol>
+</div></details>
+<p>===<br>
+ 錯過的觀點總結：</p>
+<ul>
+<li>Dynamic loading / linking
+<ul>
+<li>Dynamic loading <strong>不需要</strong> OS 的特別支援</li>
+</ul>
+</li>
+<li>演算法
+<ul>
+<li>甚麼是<strong>堆疊演算法（stack algorithm）</strong>？：若演算法滿足包含性質（inclusion property），則為堆疊演算法。OPT 與 LRU 是堆疊演算法，FIFO 不是。</li>
+</ul>
+</li>
+<li>Copy-on-Write
+<ul>
+<li>父行程與子行程初始時共用相同的分頁並標記為唯讀；只有當某一方嘗試寫入修改特定分頁時，作業系統才會為該分頁配置新頁框並複製內容，未修改的分頁則持續共用，大幅降低 fork () 建立行程的成本。</li>
+</ul>
+</li>
+<li>TLB
+<ul>
+<li>TLB hit 省下的記憶體存取成本在多層分頁表下大得多，效益更顯著</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+
+   <footer>
+
+    <div class="meta">
+  <span class="item">
+    <span class="icon">
+      <i class="ic i-calendar-check"></i>
+    </span>
+    <span class="text">更新於</span>
+    <time title="修改時間：2026-11-29 05:44:01" itemprop="dateModified" datetime="2026-11-29T05:44:01+08:00">2026-11-29</time>
+  </span>
+</div>
+
+      
+
+<div id="copyright">
+<ul>
+  <li class="author">
+    <strong>作者： </strong>Maru <i class="ic i-at"><em>@</em></i>一個充滿了廚力的神奇世界o (*￣▽￣*) ゞ
+  </li>
+  <li class="link">
+    <strong>文章連結：</strong>
+    <a href="https://marumarumarsh.github.io/2026/11/29/OS_quiz/Memory%20copy/" title="Main and Virtual Memory 訂正2">https://marumarumarsh.github.io/2026/11/29/OS_quiz/Memory copy/</a>
+  </li>
+  <li class="license">
+    <strong>版權聲明： </strong>本網誌所有文章除特別聲明外，均採用 <span class="exturl" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><i class="ic i-creative-commons"><em>(CC)</em></i>BY-NC-SA</span> 許可協議。轉載請註明出處！
+  </li>
+</ul>
+</div>
+
+  </footer>
+
+</article>
+
+  </div>
+  
+
+<div class="post-nav">
+    <div class="item left">
+      
+
+  <a href="/2026/11/29/OS_quiz/Memory/" itemprop="url" rel="prev" data-background-image="https:&#x2F;&#x2F;bestdori.com&#x2F;assets&#x2F;jp&#x2F;characters&#x2F;resourceset&#x2F;res036009_rip&#x2F;card_after_training.png" title="Main and Virtual Memory 訂正">
+  <span class="type">上一篇</span>
+  <span class="category"><i class="ic i-flag"></i> </span>
+  <h3>Main and Virtual Memory 訂正</h3>
+  </a>
+
+    </div>
+    <div class="item right">
+    </div>
+</div>
+
+  
+  <div class="wrap" id="comments"></div>
+
+
+        </div>
+        <div id="sidebar">
+          
+
+<div class="inner">
+
+  <div class="panels">
+    <div class="inner">
+      <div class="contents panel pjax" data-title="文章目錄">
+      </div>
+      <div class="related panel pjax" data-title="系列文章">
+      </div>
+      <div class="overview panel" data-title="本站概要">
+        <div class="author" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <img class="image" itemprop="image" alt="Maru"
+      data-src="/images/ava1.jpg">
+  <p class="name" itemprop="name">Maru</p>
+  <div class="description" itemprop="description">垮惹</div>
+</div>
+
+<nav class="state">
+    <div class="item posts">
+      <a href="/archives/">
+        <span class="count">38</span>
+        <span class="name">文章</span>
+      </a>
+    </div>
+</nav>
+
+<div class="social">
+</div>
+
+<ul class="menu">
+  
+    
+  <li class="item">
+    <a href="/" rel="section"><i class="ic i-home"></i>首頁</a>
+  </li>
+
+        
+  <li class="item dropdown">
+      <a href="javascript:void(0);"><i class="ic i-feather"></i>文章</a>
+    <ul class="submenu">
+
+        
+  <li class="item">
+    <a href="/archives/" rel="section"><i class="ic i-list-alt"></i>歸檔</a>
+  </li>
+
+        
+  <li class="item">
+    <a href="/categories/" rel="section"><i class="ic i-th"></i>分類</a>
+  </li>
+
+        
+  <li class="item">
+    <a href="/tags/" rel="section"><i class="ic i-tags"></i>標籤</a>
+  </li>
+
+  </ul>
+
+</ul>
+
+      </div>
+    </div>
+  </div>
+
+  <ul id="quick">
+    <li class="prev pjax">
+    </li>
+    <li class="up"><i class="ic i-arrow-up"></i></li>
+    <li class="down"><i class="ic i-arrow-down"></i></li>
+    <li class="next pjax">
+    </li>
+    <li class="percent"></li>
+  </ul>
+</div>
+
+
+        </div>
+        <div class="dimmer"></div>
+      </div>
+    </main>
+    <footer id="footer">
+      <div class="inner">
+        <div class="widgets">
+          
+<div class="rpost pjax">
+  <h2>隨機文章</h2>
+  <ul>
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2025/10/28/Statistical%20Learning%20and%20Data%20Mining/Linear%20model%20selection%20and%20regularization/" title="Linear model selection and regularization">Linear model selection and regularization</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/01/09/OS/0_Start/" title="作業系統(Operating System)筆記版面介紹">作業系統(Operating System)筆記版面介紹</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/01/21/OS/12_File_System_Implementation/" title="Chapter 11. File System Implementation">Chapter 11. File System Implementation</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/01/19/OS/10_Virtual_Memory_Management/" title="Chapter 9. Virtual Memory Management">Chapter 9. Virtual Memory Management</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/11/14/OS_old/ncu_113/" title="中央 113">中央 113</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/11/22/LA_wrong_pbs.md/Ch4/" title="LA Ch.4">LA Ch.4</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/11/19/OS_old/111/" title="中央 111">中央 111</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/01/12/OS/4_Processes_Concept/" title="Chapter 3. Processes Concept">Chapter 3. Processes Concept</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/04/13/Wireless%20Internet/Ch3_Spectrum%20and%20Modulation/" title="Spectrum and Modulation">Spectrum and Modulation</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2025/10/28/Statistical%20Learning%20and%20Data%20Mining/Resampling%20Methods/" title="Resampling Methods">Resampling Methods</a></span>
+  </li>
+
+  </ul>
+</div>
+<div>
+  <h2>最新評論</h2>
+  <ul class="leancloud-recent-comment"></ul>
+</div>
+
+        </div>
+        <div class="status">
+  <div class="copyright">
+    
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="ic i-sakura rotate"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Maru @ 棉花糖小窩</span>
+  </div>
+  <div class="powered-by">
+    基於 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & Theme.<span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL2FtZWhpbWUvaGV4by10aGVtZS1zaG9rYQ==">Shoka</span>
+  </div>
+</div>
+
+      </div>
+    </footer>
+  </div>
+<script data-config type="text/javascript">
+  var LOCAL = {
+    path: '2026/11/29/OS_quiz/Memory copy/',
+    favicon: {
+      show: "（●´3｀●）復活成功",
+      hide: "(´Д｀)瀏覽器崩潰啦"
+    },
+    search : {
+      placeholder: "文章搜尋",
+      empty: "關於 「 ${query} 」 ，什麼也沒搜到",
+      stats: "${time} ms 內找到 ${hits} 條結果"
+    },
+    valine: true,copy_tex: true,
+    katex: true,fancybox: true,
+    copyright: '複製成功，轉載請遵守 <i class="ic i-creative-commons"></i>BY-NC-SA 協議。',quiz: {
+      choice: "單選題",
+      multiple: "多選題",
+      true_false: "判斷題",
+      essay: "問答題",
+      gap_fill: "填空題",
+      mistake: "錯題備註"
+    },
+    ignores : [
+      function(uri) {
+        return uri.includes('#');
+      },
+      function(uri) {
+        return new RegExp(LOCAL.path+"$").test(uri);
+      }
+    ]
+  };
+</script>
+
+<script src="https://cdn.polyfill.io/v2/polyfill.js"></script>
+
+<script src="//cdn.jsdelivr.net/combine/npm/pace-js@1.0.2/pace.min.js,npm/pjax@0.2.8/pjax.min.js,npm/whatwg-fetch@3.4.0/dist/fetch.umd.min.js,npm/animejs@3.2.0/lib/anime.min.js,npm/algoliasearch@4/dist/algoliasearch-lite.umd.js,npm/instantsearch.js@4/dist/instantsearch.production.min.js,npm/lozad@1/dist/lozad.min.js,npm/quicklink@2/dist/quicklink.umd.js"></script>
+
+<script src="/js/app.js?v=0.2.5"></script>
+
+
+
+
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"/live2dw/assets/sakiko.model.json"},"display":{"position":"left","width":280,"height":400,"hOffset":0,"vOffset":-50},"mobile":{"show":false},"react":{"opacity":1},"dialog":{"enable":false,"hitokoto":false},"log":false});</script></body>
+</html>
