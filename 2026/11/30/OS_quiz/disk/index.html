@@ -1,0 +1,686 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#FFF">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.gif">
+
+<link rel="icon" type="image/ico" sizes="32x32" href="/images/favicon.ico">
+  <meta http-equiv="Cache-Control" content="no-transform">
+  <meta http-equiv="Cache-Control" content="no-siteapp">
+
+
+<link rel="alternate" type="application/rss+xml" title="一個充滿了廚力的神奇世界o (*￣▽￣*) ゞ" href="https://marumarumarsh.github.io/rss.xml" />
+<link rel="alternate" type="application/atom+xml" title="一個充滿了廚力的神奇世界o (*￣▽￣*) ゞ" href="https://marumarumarsh.github.io/atom.xml" />
+<link rel="alternate" type="application/json" title="一個充滿了廚力的神奇世界o (*￣▽￣*) ゞ" href="https://marumarumarsh.github.io/feed.json" />
+
+<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Mulish:300,300italic,400,400italic,700,700italic%7CFredericka%20the%20Great:300,300italic,400,400italic,700,700italic%7CNoto%20Serif%20JP:300,300italic,400,400italic,700,700italic%7CNoto%20Serif%20SC:300,300italic,400,400italic,700,700italic%7CInconsolata:300,300italic,400,400italic,700,700italic&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="/css/app.css?v=0.2.5">
+
+  
+
+<link rel="canonical" href="https://marumarumarsh.github.io/2026/11/30/OS_quiz/disk/">
+
+
+
+  <title>
+Disk management & File system 訂正 |
+棉花糖小窩 = 一個充滿了廚力的神奇世界o (*￣▽￣*) ゞ = 棉花糖絕對不能烤！！</title>
+<meta name="generator" content="Hexo 8.1.0"></head>
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div id="loading">
+    <div class="cat">
+      <div class="body"></div>
+      <div class="head">
+        <div class="face"></div>
+      </div>
+      <div class="foot">
+        <div class="tummy-end"></div>
+        <div class="bottom"></div>
+        <div class="legs left"></div>
+        <div class="legs right"></div>
+      </div>
+      <div class="paw">
+        <div class="hands left"></div>
+        <div class="hands right"></div>
+      </div>
+    </div>
+  </div>
+  <div id="container">
+    <header id="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="inner">
+        <div id="brand">
+          <div class="pjax">
+          
+  <h1 itemprop="name headline">Disk management & File system 訂正
+  </h1>
+  
+<div class="meta">
+  <span class="item" title="創建時間：2026-11-30 03:29:35">
+    <span class="icon">
+      <i class="ic i-calendar"></i>
+    </span>
+    <span class="text">發表於</span>
+    <time itemprop="dateCreated datePublished" datetime="2026-11-30T03:29:35+08:00">2026-11-30</time>
+  </span>
+</div>
+
+
+          </div>
+        </div>
+        <nav id="nav">
+  <div class="inner">
+    <div class="toggle">
+      <div class="lines" aria-label="切換導航欄">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+      </div>
+    </div>
+    <ul class="menu">
+      <li class="item title"><a href="/" rel="start">棉花糖小窩</a></li>
+    </ul>
+    <ul class="right">
+      <li class="item theme">
+        <i class="ic i-sun"></i>
+      </li>
+      <li class="item search">
+        <i class="ic i-search"></i>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+      </div>
+      <div id="imgs" class="pjax">
+        <ul>
+          <li class="item" data-background-image="https://bestdori.com/assets/jp/characters/resourceset/res038008_rip/card_normal.png"></li>
+          <li class="item" data-background-image="https://bestdori.com/assets/jp/characters/resourceset/res036008_rip/card_normal.png"></li>
+          <li class="item" data-background-image="https://bestdori.com/assets/jp/characters/resourceset/res025077_rip/card_after_training.png"></li>
+          <li class="item" data-background-image="https://bestdori.com/assets/jp/characters/resourceset/res040012_rip/card_normal.png"></li>
+          <li class="item" data-background-image="https://bestdori.com/assets/jp/characters/resourceset/res028041_rip/card_after_training.png"></li>
+          <li class="item" data-background-image="https://bestdori.com/assets/jp/characters/resourceset/res037010_rip/card_after_training.png"></li>
+        </ul>
+      </div>
+    </header>
+    <div id="waves">
+      <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+        <defs>
+          <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+        </defs>
+        <g class="parallax">
+          <use xlink:href="#gentle-wave" x="48" y="0" />
+          <use xlink:href="#gentle-wave" x="48" y="3" />
+          <use xlink:href="#gentle-wave" x="48" y="5" />
+          <use xlink:href="#gentle-wave" x="48" y="7" />
+        </g>
+      </svg>
+    </div>
+    <main>
+      <div class="inner">
+        <div id="main" class="pjax">
+          
+  <div class="article wrap">
+    
+<div class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+<i class="ic i-home"></i>
+<span><a href="/">首頁</a></span>
+</div>
+
+    <article itemscope itemtype="http://schema.org/Article" class="post block" lang="zh-TW">
+  <link itemprop="mainEntityOfPage" href="https://marumarumarsh.github.io/2026/11/30/OS_quiz/disk/">
+
+  <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <meta itemprop="image" content="/images/ava1.jpg">
+    <meta itemprop="name" content="Maru">
+    <meta itemprop="description" content="棉花糖絕對不能烤！！, 垮惹">
+  </span>
+
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="一個充滿了廚力的神奇世界o (*￣▽￣*) ゞ">
+  </span>
+
+  <div class="body md" itemprop="articleBody">
+    
+
+    <ol>
+<li class="quiz multi">Which are correct for file systems?
+<ul class="options">
+<li>Indexed allocation supports direct access, but suffers from extemal firagmentation.</li>
+<li class="correct">In the UNIX system, it recognizes three classifications of users in connection with each file; that is owner, group, and universe.</li>
+<li class="correct">Both sequential and direct access can be supported by contiguous allocation.</li>
+<li class="correct">It is inefficient to support a direct-access capability for linked-allocation files.</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ul>
+<li>索引配置（indexed allocation）將檔案的所有磁碟區塊指標集中放在索引區塊（index block）中，因此<strong>支援直接存取（direct access）</strong>，且 ** 不會發生外部碎片（external fragmentation）** 因為任何空閒磁碟區塊都能配置給索引區塊或資料區塊；主要問題是索引區塊本身的空間開銷與大檔案的單一索引區塊容量上限）</li>
+<li>UNIX／類 UNIX 檔案系統對每個檔案區分三種使用者類別來設定權限（read、write、execute）：owner（檔案擁有者）、group（所屬群組）與 universe（其他所有使用者，常稱 others /world）</li>
+<li>連續配置（contiguous allocation）將檔案存放在磁碟上連續的區塊中，只要知道起始區塊編號與檔案長度，既可依序往後讀取（sequential access），也能直接透過 start_block + offset_block 算出目標區塊位置進行直接存取（direct access）</li>
+<li>連結配置（linked allocation）中，每個磁碟區塊都包含指向下一個區塊的指標，若要存取第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">n</span></span></span></span> 個邏輯區塊，必須從第一個區塊開始沿著指標循序走訪 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.66666em;vertical-align:-0.08333em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1</span></span></span></span> 個區塊，因此支援直接存取的效率很低</li>
+</ul>
+</div></details>
+<ol start="2">
+<li class="quiz">Consider a file system on a disk that has both logical and physical block size of 128-bvtes and the information about each file is already in memory. Assume it uses indexed allocation and no block data is cached. How many blocks must be read for access one block from the disk
+<ul class="options">
+<li>1</li>
+<li class="correct">2</li>
+<li>3</li>
+<li>4</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<p>在索引配置（indexed allocation）且沒有任何磁碟區塊被快取（no block data is cached）的情況下，要從磁碟讀取一個資料區塊，必須讀取 2 個區塊：</p>
+<ol>
+<li>檔案基本資訊已在記憶體中： 題目說明「information about each file is already in memory」，代表該檔案的 FCB（File Control Block）或目錄項目已經載入記憶體，因此作業系統已經直接知道該檔案的索引區塊（index block）位址，不需要額外讀取目錄區塊</li>
+<li>第 1 次磁碟區塊讀取（讀取索引區塊）： 由於沒有任何區塊資料被快取，索引區塊本身仍在磁碟上。作業系統必須先從磁碟讀取 1 個索引區塊（index block），才能查出目標邏輯區塊對應的實體資料區塊位址</li>
+<li>第 2 次磁碟區塊讀取（讀取實際資料區塊）： 取得實體區塊位址後，再從磁碟讀取該 1 個資料區塊（data block）。總計需讀取 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn mathvariant="bold">2</mn></mrow><annotation encoding="application/x-tex">1 + 1 = \mathbf{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord"><span class="mord mathbf">2</span></span></span></span></span> 個區塊（題目給定的 128-byte 區塊大小在此題屬於干擾資訊，不影響單層索引配置的區塊讀取次數）</li>
+</ol>
+</div></details>
+<ol start="3">
+<li class="quiz">Suppose the linked allocation strategy is used in the above question, how physical blocks must be read from the disk when we want to read 422th this file?
+<ul class="options">
+<li>1</li>
+<li>2</li>
+<li>3</li>
+<li class="correct">4</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<p>沿用前一題的條件：每個磁碟區塊（block）大小為 128 bytes，且檔案資訊（起始區塊指標）已在記憶體中、沒有任何區塊資料被快取，改用連結配置（linked allocation）讀取檔案的第 422 個 byte（即 422th byte of this file）：</p>
+<p>算出第 422 個 byte 位於第幾個邏輯區塊：</p>
+<ol>
+<li>每個區塊大小為 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>128</mn><mtext> bytes</mtext></mrow><annotation encoding="application/x-tex">128\text{ bytes}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord">1</span><span class="mord">2</span><span class="mord">8</span><span class="mord text"><span class="mord"> bytes</span></span></span></span></span>：
+<ul>
+<li>第 1 個區塊：bytes 0 ~ 127（若從 1 起算為 1 ~ 128）</li>
+<li>第 2 個區塊：bytes 128 ~ 255（129 ~ 256）</li>
+<li>第 3 個區塊：bytes 256 ~ 383（257 ~ 384）</li>
+<li>第 4 個區塊：bytes 384 ~ 511（385 ~ 512）<br>
+不論位元組索引從 0 起算（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>422</mn><mo>÷</mo><mn>128</mn><mo>=</mo><mn>3</mn><mo>…</mo><mn>38</mn><mo>→</mo></mrow><annotation encoding="application/x-tex">422 \div 128 = 3 \dots 38 \rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord">4</span><span class="mord">2</span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">÷</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1</span><span class="mord">2</span><span class="mord">8</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">3</span><span class="mord">8</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">→</span></span></span></span> 第 4 個區塊）或從 1 起算（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌈</mo><mn>422</mn><mi mathvariant="normal">/</mi><mn>128</mn><mo stretchy="false">⌉</mo><mo>=</mo><mn>4</mn><mo>→</mo></mrow><annotation encoding="application/x-tex">\lceil 422 / 128 \rceil = 4 \rightarrow</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌈</span><span class="mord">4</span><span class="mord">2</span><span class="mord">2</span><span class="mord">/</span><span class="mord">1</span><span class="mord">2</span><span class="mord">8</span><span class="mclose">⌉</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">→</span></span></span></span> 第 4 個區塊），目標資料都落在檔案的第 4 個邏輯區塊。</li>
+</ul>
+</li>
+<li>連結配置（Linked Allocation）的讀取方式：<br>
+在連結配置中，檔案目錄（已在記憶體中）只記錄第 1 個實體區塊的指標，而第 2、3、4 個區塊的指標分別存放在前一個區塊的尾部。因此必須依序走訪指標鏈：
+<ul>
+<li>第 1 次讀取： 讀入第 1 個區塊，取得指向第 2 個區塊的指標</li>
+<li>第 2 次讀取： 讀入第 2 個區塊，取得指向第 3 個區塊的指標</li>
+<li>第 3 次讀取： 讀入第 3 個區塊，取得指向第 4 個區塊的指標</li>
+<li>第 4 次讀取： 讀入第 4 個區塊，取得第 422 個 byte 的資料<br>
+總計必須從磁碟讀取 4 個實體區塊。(註：若題意考量「每個區塊需保留 4 bytes 存指標，實際可用資料空間為 124 bytes」，則 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌈</mo><mn>422</mn><mi mathvariant="normal">/</mi><mn>124</mn><mo stretchy="false">⌉</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\lceil 422 / 124 \rceil = 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌈</span><span class="mord">4</span><span class="mord">2</span><span class="mord">2</span><span class="mord">/</span><span class="mord">1</span><span class="mord">2</span><span class="mord">4</span><span class="mclose">⌉</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">4</span></span></span></span>，同樣落在第 4 個區塊，答案依然是 4。)</li>
+</ul>
+</li>
+</ol>
+</div></details>
+<ol start="4">
+<li class="quiz">Which one of the following is a correct statement about disk space allocation methods?
+<ul class="options">
+<li>a Linked allocation may suffer from the exteral fragmentation problem</li>
+<li>Linked allocation can efficiently support direct accesses into a file.</li>
+<li>Contiguous allocation can be enhanced by using “extents” to solve its non-sequcntial access performance problem.</li>
+<li class="correct">Indexed allocation does not suffer from the external fragmentation problem.</li>
+<li>None of the above</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<p>在連續配置（contiguous allocation）中使用 extents（連續區塊群組）主要是為了<strong>減少配置時的外部碎片／簡化配置與動態擴充管理</strong>，並非用來解決「非循序存取（non-sequential access）」效能問題；連續配置本身其實很適合直接／隨機存取（只要  <code>start + offset</code>  即可算得位置）</p>
+</div></details>
+<ol start="5">
+<li class="quiz multi">Which of the following statements about file systems and I/O are correct?
+<ul class="options">
+<li>A filesystem must be mounted at the root level.</li>
+<li class="correct">A single write operation in RAID-5 requires two read and two write block access.</li>
+<li class="correct">Data on disk can be directly moved to memory without CPU intervention through direct-memory-access (DMA) Scheme.</li>
+<li>Contiguous allocation is adequate to sequential access but of poor performance for random access.</li>
+<li class="correct">Linked allocation does not suffer from the external fragmentation problem.</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ul>
+<li>檔案系統不一定只能掛載在根目錄 /；在 UNIX/Linux 中，只要目標掛載點（mount point）是一個存在的目錄，就能掛載到任何子目錄下（例如 /mnt、/home 或 /var）</li>
+<li>在 RAID-5 中，若更新單一資料區塊而不重讀整個 stripe，會採用 Read-Modify-Write 機制：讀取舊的目標資料區塊與舊的同位檢查區塊（parity block）（2 次 read）。透過 XOR 運算算出新的 parity（<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>new_parity</mtext><mo>=</mo><mtext>old_parity</mtext><mo>⊕</mo><mtext>old_data</mtext><mo>⊕</mo><mtext>new_data</mtext></mrow><annotation encoding="application/x-tex">\text{new\_parity} = \text{old\_parity} \oplus \text{old\_data} \oplus \text{new\_data}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.97786em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">new_parity</span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1.00444em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">old_parity</span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1.00444em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">old_data</span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1.00444em;vertical-align:-0.31em;"></span><span class="mord text"><span class="mord">new_data</span></span></span></span></span>）。寫入新的目標資料區塊與新的 parity block（2 次 write）。總計為 2 次讀取 + 2 次寫入。</li>
+<li>連續配置（contiguous allocation）對<strong>循序存取與隨機／直接存取（random /direct access）都很有效率</strong>，因為可直接由起始區塊加上區塊位移量定位，不需要循序走訪指標。</li>
+</ul>
+</div></details>
+<ol start="6">
+<li class="quiz">
+<p>Unix-like operating systems use access permissions to control file access. Given an access permission 0751, which of the following statement is correct:</p>
+<ul class="options">
+<li class="correct">Both the owner and group members can read and execute the file</li>
+<li>The group members can read and write the file</li>
+<li>The group members can write and execute the file.</li>
+<li>Others can read the file</li>
+<li>Others can write the file</li>
+</ul>
+</li>
+<li class="quiz multi">
+<p>Which of the following statements are true?</p>
+<ul class="options">
+<li class="correct">Smartphones normally do not have hard disk drives (HDDs).</li>
+<li class="correct">Solid state drives (SSDs) are replacing HDDs where speed, power consumption and durability are more important considerations.</li>
+<li class="correct">Secondary storage is normally non-volatile.</li>
+<li class="correct">Cloud storage has become a popular way for data storage.</li>
+<li>Wearable devices are normally equipped with hard disk drives to increase its storage space.</li>
+</ul>
+</li>
+<li class="quiz multi">
+<p>Which of the following RAID configurations improve disk I/O performance during normal operation and also provide fault tolerance for single disk failure?</p>
+<ul class="options">
+<li>RAID 0</li>
+<li>RAID 1</li>
+<li class="correct">RAID 1+0</li>
+<li class="correct">RAID 0+1</li>
+<li class="correct">RAID 5</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ul>
+<li>RAID 0（不符合）： 採用區塊交錯（striping），能提升讀寫 I/O 效能，但完全沒有容錯能力（no fault tolerance），任一顆磁碟損毀就會導致整個陣列資料遺失。</li>
+<li>RAID 1（視題意／通常不選作全面 I/O 提升）： 採用磁碟鏡像（mirroring），具備單顆磁碟容錯能力；讀取時可從多個鏡像平行讀取而加快，但寫入時必須同時寫入兩顆磁碟，寫入效能不會比單顆磁碟快（且容量利用率僅 50%）。多數標準考題會將它與 striping 類（RAID 1+0、RAID 0+1、RAID 5）區分開來。</li>
+<li>RAID 1+0（符合）： 先鏡像（mirror）再交錯（stripe）。兼具 striping 的平行讀寫效能提升與 mirroring 的容錯能力，單顆磁碟損毀可正常運作。</li>
+<li>RAID 0+1（符合）： 先交錯（stripe）再鏡像（mirror）。同樣具備 striping 的 I/O 效能提升與單顆磁碟損毀容錯能力（若同一條 stripe 內僅壞 1 顆，另一份 mirror 仍完整）。</li>
+<li>RAID 5（符合）： 採用區塊交錯搭配分散式同位檢查（distributed parity）。具備單顆磁碟容錯能力（可利用 parity 重建遺失資料），讀取可平行存取提升效能；雖然單一區塊寫入需額外處理 parity（Read-Modify-Write），但在一般儲存架構選擇題中仍屬於兼具效能與單碟容錯的設定。</li>
+</ul>
+</div></details>
+<ol start="9">
+<li class="quiz multi">Which of the following are true about SAN (storage area network) vs. NAS (network attached storage)?
+<ul class="options">
+<li class="correct">Both are accessed via network</li>
+<li>NAS operates at block level while SAN operates at file level</li>
+<li class="correct">CIFS/SMB and NFS are examples of NAS protocols</li>
+<li class="correct">For databases, SAN is often the preferred choice over NAS</li>
+<li class="correct">Almost any machine running Microsoft Windows with LAN connectivity can be configured to access a NAS</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ul>
+<li>Both are accessed via network（正確）： SAN 與 NAS 都是透過網路提供儲存服務，而非直接掛在單一主機內部的本機匯流排上（SAN 通常走 Fibre Channel 或 iSCSI 網路；NAS 則走一般 IP / Ethernet 網路）。</li>
+<li>NAS operates at block level while SAN operates at file level（錯誤）： 兩者恰好相反。SAN 運作在區塊層級（block level），主機看到的是像本機硬碟般的裸區塊裝置（可自行格式化檔案系統）；NAS 運作在檔案層級（file level），由 NAS 裝置自行管理檔案系統，透過網路直接提供檔案／目錄共用。</li>
+<li>CIFS/SMB and NFS are examples of NAS protocols（正確）： NAS 常用的檔案共用協定包含 SMB/CIFS（常見於 Windows 環境與跨平台檔案分享）與 NFS（常見於 Linux / UNIX 環境）。</li>
+<li>For databases, SAN is often the preferred choice over NAS（正確）： 關聯式資料庫等高 IOPS、低延遲工作負載通常偏好 SAN，因為 SAN 的區塊層級存取與專用儲存網路能提供較低的傳輸延遲與較高的吞吐量。</li>
+<li>Almost any machine running Microsoft Windows with LAN connectivity can be configured to access a NAS（正確）： 只要 Windows 主機連上區域網路（LAN），就能透過 SMB/CIFS 掛載網路磁碟機或存取共用資料夾來使用 NAS，設定門檻低。</li>
+</ul>
+</div></details>
+<ol start="10">
+<li class="quiz multi">Which of the following are correct for consistency semantics for file systems?
+<ul class="options">
+<li>Consistent semantic specify when the ownership of a lock will be transferred to another process.</li>
+<li class="correct">Consistent semantics specify when modification of data by one process will be observable by other processes.</li>
+<li>UNIX semantic is supported by modern distributed file systems.</li>
+<li>Session semantic requires one file to be associated with a single physical image that is accessed as an exclusive<br>
+resource.</li>
+<li class="correct">Consistent semantic specify how multiple processes of a system are to access a shared file.</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ul>
+<li>一致性語意的核心定義之一，就是明確規定當某個行程修改檔案資料後，其他行程何時能看到這些修改結果（例如立即生效的 UNIX 語意，或關閉檔案後才生效的 session 語意）。</li>
+<li>嚴格的 UNIX 語意要求寫入立即對所有共用該檔案的行程可見，在分散式檔案系統中若要維持嚴格 UNIX 語意會產生極高的網路與同步開銷，因此多數分散式檔案系統（如 NFS、AFS）通常採用較寬鬆的語意（如 close-to-open 或 session semantics），而非完整支援嚴格 UNIX 語意。</li>
+<li>Session semantics（工作階段語意）指的是：行程開啟檔案後所做的修改，在檔案關閉前只對該 session 自己可見；關閉檔案後，修改才會對後續開啟該檔案的 session 可見（若有多個 session 同時修改，通常採最後關閉者覆蓋或特定合併規則），並非將檔案鎖定為單一實體映像的獨占資源。</li>
+</ul>
+</div></details>
+<ol start="11">
+<li class="quiz multi">Which of the fallowing are correct statements about disks?
+<ul class="options">
+<li>Low-level formating creates a file system on a disk partition.</li>
+<li class="correct">A disk sector contains a header, a data area, and a trailer.</li>
+<li class="correct">A file system must first be created on a disk partition before files can be stored on the disk partition.</li>
+<li>In UNIX, the disk scheduling algorithm is performed in the disk controller.</li>
+<li class="correct">A file system can be created across multiple disk partitions.</li>
+</ul>
+</li>
+</ol>
+<details class="info"><summary>詳解</summary><div>
+<ul>
+<li>低階格式化（low-level formatting /physical formatting）是在磁碟各磁區寫入標頭、資料區與尾端等實體資料結構，以便磁碟控制器識別；在分割區上建立檔案系統屬於高階格式化（high-level formatting /logical formatting，如 mkfs）</li>
+<li>傳統磁碟磁區（sector）結構通常包含 header（磁區編號、磁柱／磁軌資訊等）、data area（實際資料區，常見 512 bytes 或 4096 bytes）與 trailer（含錯誤修正碼 ECC，用於偵測與修正讀取錯誤）</li>
+<li>若要以一般檔案與目錄結構存放檔案，必須先在分割區上建立檔案系統並掛載（mount）；若未建立檔案系統，通常只能當作 raw device 或 swap 空間使用</li>
+<li>磁碟排程演算法（如 FCFS、SSTF、SCAN、C-SCAN）主要由作業系統核心（I/O 排程器／裝置驅動程式）負責維護與排程，而非交由磁碟控制器決定</li>
+<li>透過邏輯磁區管理（LVM）或跨分割區串接／條帶化（concatenation /striping/ RAID）等機制，單一檔案系統可以跨越多個磁碟分割區建立與擴充</li>
+</ul>
+</div></details>
+<p>===<br>
+ 錯過的觀點總結：</p>
+<ul>
+<li>Free space management</li>
+<li>File Allocation Methods
+<ul>
+<li>Contiguous allocation：有外碎，對<strong>循序存取與隨機／直接存取（random /direct access）都很有效率</strong></li>
+<li>Linked allocation：無外碎</li>
+<li>Indexed allocation：無外碎</li>
+</ul>
+</li>
+<li>RAID
+<ul>
+<li>single write operation in <strong>RAID-5</strong> requires two read and two write block access</li>
+</ul>
+</li>
+<li>Consistency semantics（一致性語意）
+<ul>
+<li>明確規定當某個行程修改檔案資料後，其他行程何時能看到這些修改結果</li>
+<li>UNIX semantic：寫入立即對所有共用該檔案的行程可見</li>
+<li>Session semantics：行程開啟檔案後所做的修改，在檔案關閉前只對該 session 自己可見；關閉檔案後，修改才會對後續開啟該檔案的 session 可見</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+
+   <footer>
+
+    <div class="meta">
+  <span class="item">
+    <span class="icon">
+      <i class="ic i-calendar-check"></i>
+    </span>
+    <span class="text">更新於</span>
+    <time title="修改時間：2026-11-30 04:20:11" itemprop="dateModified" datetime="2026-11-30T04:20:11+08:00">2026-11-30</time>
+  </span>
+</div>
+
+      
+
+<div id="copyright">
+<ul>
+  <li class="author">
+    <strong>作者： </strong>Maru <i class="ic i-at"><em>@</em></i>一個充滿了廚力的神奇世界o (*￣▽￣*) ゞ
+  </li>
+  <li class="link">
+    <strong>文章連結：</strong>
+    <a href="https://marumarumarsh.github.io/2026/11/30/OS_quiz/disk/" title="Disk management &amp; File system 訂正">https://marumarumarsh.github.io/2026/11/30/OS_quiz/disk/</a>
+  </li>
+  <li class="license">
+    <strong>版權聲明： </strong>本網誌所有文章除特別聲明外，均採用 <span class="exturl" data-url="aHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9kZWVkLnpo"><i class="ic i-creative-commons"><em>(CC)</em></i>BY-NC-SA</span> 許可協議。轉載請註明出處！
+  </li>
+</ul>
+</div>
+
+  </footer>
+
+</article>
+
+  </div>
+  
+
+<div class="post-nav">
+    <div class="item left">
+      
+
+  <a href="/2026/11/29/OS_quiz/Memory%20copy/" itemprop="url" rel="prev" data-background-image="https:&#x2F;&#x2F;bestdori.com&#x2F;assets&#x2F;jp&#x2F;characters&#x2F;resourceset&#x2F;res037012_rip&#x2F;card_after_training.png" title="Main and Virtual Memory 訂正2">
+  <span class="type">上一篇</span>
+  <span class="category"><i class="ic i-flag"></i> </span>
+  <h3>Main and Virtual Memory 訂正2</h3>
+  </a>
+
+    </div>
+    <div class="item right">
+    </div>
+</div>
+
+  
+  <div class="wrap" id="comments"></div>
+
+
+        </div>
+        <div id="sidebar">
+          
+
+<div class="inner">
+
+  <div class="panels">
+    <div class="inner">
+      <div class="contents panel pjax" data-title="文章目錄">
+      </div>
+      <div class="related panel pjax" data-title="系列文章">
+      </div>
+      <div class="overview panel" data-title="本站概要">
+        <div class="author" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <img class="image" itemprop="image" alt="Maru"
+      data-src="/images/ava1.jpg">
+  <p class="name" itemprop="name">Maru</p>
+  <div class="description" itemprop="description">垮惹</div>
+</div>
+
+<nav class="state">
+    <div class="item posts">
+      <a href="/archives/">
+        <span class="count">39</span>
+        <span class="name">文章</span>
+      </a>
+    </div>
+</nav>
+
+<div class="social">
+</div>
+
+<ul class="menu">
+  
+    
+  <li class="item">
+    <a href="/" rel="section"><i class="ic i-home"></i>首頁</a>
+  </li>
+
+        
+  <li class="item dropdown">
+      <a href="javascript:void(0);"><i class="ic i-feather"></i>文章</a>
+    <ul class="submenu">
+
+        
+  <li class="item">
+    <a href="/archives/" rel="section"><i class="ic i-list-alt"></i>歸檔</a>
+  </li>
+
+        
+  <li class="item">
+    <a href="/categories/" rel="section"><i class="ic i-th"></i>分類</a>
+  </li>
+
+        
+  <li class="item">
+    <a href="/tags/" rel="section"><i class="ic i-tags"></i>標籤</a>
+  </li>
+
+  </ul>
+
+</ul>
+
+      </div>
+    </div>
+  </div>
+
+  <ul id="quick">
+    <li class="prev pjax">
+    </li>
+    <li class="up"><i class="ic i-arrow-up"></i></li>
+    <li class="down"><i class="ic i-arrow-down"></i></li>
+    <li class="next pjax">
+    </li>
+    <li class="percent"></li>
+  </ul>
+</div>
+
+
+        </div>
+        <div class="dimmer"></div>
+      </div>
+    </main>
+    <footer id="footer">
+      <div class="inner">
+        <div class="widgets">
+          
+<div class="rpost pjax">
+  <h2>隨機文章</h2>
+  <ul>
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/01/22/OS/13_Mass_Storage_System/" title="Chapter 12. Mass Storage System">Chapter 12. Mass Storage System</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/11/22/LA_wrong_pbs.md/Ch4/" title="LA Ch.4">LA Ch.4</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/01/23/OS/14_IO_Systems/" title="Chapter 13. I&#x2F;O Systems">Chapter 13. I/O Systems</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/11/23/OS_quiz/4~5/" title="作業系統第四～第五章訂正">作業系統第四～第五章訂正</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/04/13/Wireless%20Internet/Ch4_Multiple%20access/" title="Multiple access">Multiple access</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/01/21/OS/12_File_System_Implementation/" title="Chapter 11. File System Implementation">Chapter 11. File System Implementation</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/11/16/OS_old/ncu_112/" title="中央 112">中央 112</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/11/12/OS_quiz/1~3/" title="作業系統第一～第三章習題">作業系統第一～第三章習題</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2026/01/15/OS/7_Process_Synchronization/" title="Chapter 6. Process Synchronization">Chapter 6. Process Synchronization</a></span>
+  </li>
+
+      
+  <li class="item">
+    
+<div class="breadcrumb">
+</div>
+
+    <span><a href="/2025/10/28/Statistical%20Learning%20and%20Data%20Mining/Linear%20model%20selection%20and%20regularization/" title="Linear model selection and regularization">Linear model selection and regularization</a></span>
+  </li>
+
+  </ul>
+</div>
+<div>
+  <h2>最新評論</h2>
+  <ul class="leancloud-recent-comment"></ul>
+</div>
+
+        </div>
+        <div class="status">
+  <div class="copyright">
+    
+    &copy; 2020 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="ic i-sakura rotate"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Maru @ 棉花糖小窩</span>
+  </div>
+  <div class="powered-by">
+    基於 <span class="exturl" data-url="aHR0cHM6Ly9oZXhvLmlv">Hexo</span> & Theme.<span class="exturl" data-url="aHR0cHM6Ly9naXRodWIuY29tL2FtZWhpbWUvaGV4by10aGVtZS1zaG9rYQ==">Shoka</span>
+  </div>
+</div>
+
+      </div>
+    </footer>
+  </div>
+<script data-config type="text/javascript">
+  var LOCAL = {
+    path: '2026/11/30/OS_quiz/disk/',
+    favicon: {
+      show: "（●´3｀●）復活成功",
+      hide: "(´Д｀)瀏覽器崩潰啦"
+    },
+    search : {
+      placeholder: "文章搜尋",
+      empty: "關於 「 ${query} 」 ，什麼也沒搜到",
+      stats: "${time} ms 內找到 ${hits} 條結果"
+    },
+    valine: true,copy_tex: true,
+    katex: true,fancybox: true,
+    copyright: '複製成功，轉載請遵守 <i class="ic i-creative-commons"></i>BY-NC-SA 協議。',quiz: {
+      choice: "單選題",
+      multiple: "多選題",
+      true_false: "判斷題",
+      essay: "問答題",
+      gap_fill: "填空題",
+      mistake: "錯題備註"
+    },
+    ignores : [
+      function(uri) {
+        return uri.includes('#');
+      },
+      function(uri) {
+        return new RegExp(LOCAL.path+"$").test(uri);
+      }
+    ]
+  };
+</script>
+
+<script src="https://cdn.polyfill.io/v2/polyfill.js"></script>
+
+<script src="//cdn.jsdelivr.net/combine/npm/pace-js@1.0.2/pace.min.js,npm/pjax@0.2.8/pjax.min.js,npm/whatwg-fetch@3.4.0/dist/fetch.umd.min.js,npm/animejs@3.2.0/lib/anime.min.js,npm/algoliasearch@4/dist/algoliasearch-lite.umd.js,npm/instantsearch.js@4/dist/instantsearch.production.min.js,npm/lozad@1/dist/lozad.min.js,npm/quicklink@2/dist/quicklink.umd.js"></script>
+
+<script src="/js/app.js?v=0.2.5"></script>
+
+
+
+
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"/live2dw/assets/sakiko.model.json"},"display":{"position":"left","width":280,"height":400,"hOffset":0,"vOffset":-50},"mobile":{"show":false},"react":{"opacity":1},"dialog":{"enable":false,"hitokoto":false},"log":false});</script></body>
+</html>
